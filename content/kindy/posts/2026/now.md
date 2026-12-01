@@ -1,12 +1,13 @@
 A `/now` page gives you a snapshot of a persons life, a bit more frequent than changes to an `/about` page, but less
-often than status updates or weekly/monthly blog posts. My cadence should be every season.
+often than status updates or weekly/monthly blog posts. My cadence should be every season. 
+[Read more about Now pages](https://nownownow.com/about)
 
 I've decided to publish them as blog posts anyway, because I found myself not updating them enough.
 It's also a good way for me to write more personal blogs, as I've noticed from others, that those are the
 most interesting to read.
 
-Note: After writing this, this seems like quite a big post. It's probably because it's the first entry and I wanted
-to explain a lot.
+*Note*: After writing this, this seems like quite a big post. It's probably because it's the first entry and I wanted
+to explain a lot. 🫠
 
 ## Work
 
@@ -92,32 +93,32 @@ harder and harder. I'm joining green myself, don't get me wrong, but I wish all 
 I've been posting a bit more on this website, but not any new features.
 
 I'm still working on the [Factories feature](/posts/current-creative-endeavours) for Transport Game Europe, 
-but not so much recently.
+but also, not so much recently.
 
-What I have been working on is Heavy Siren. This is the project that I [mentioned](/notes/2139f802d58c17b887c5d996d9ed437c) 
+What I *have* been working on is Heavy Siren. This is the project that I [mentioned](/notes/2139f802d58c17b887c5d996d9ed437c) 
 before, a predecessor of #SheScreams, but decided to call it Heavy Siren. Because it covers the concept, 
-and also the .com domain was available.
+and also the .com domain was available. 😊
 
 I'll probably make a dedicated blog post for it, as I forced myself to have a deadline of December 1st to launch the project.
 
 #### Entertainment
 
-Entertainment is a broad term, but for me it's really just Spotify and YouTube. We somehow are getting Netflix for free
+Entertainment is a broad term, but for me it's really just Spotify and YouTube. We somehow got Netflix for free
 with our ISP provider KPN, but I've hardly used it. 
 
-My kids use it sometimes to watch Gabby's Playhouse, but they
-used to watch YouTube on the TV and are sometimes allowed to play Roblox on the XBOX, so even they barely use it.
+My kids use it sometimes to watch Gabby's Playhouse, but they are used to watching YouTube on the TV and are sometimes playing Roblox on the XBOX, 
+so even they barely use Netflix.
 
 My Spotify has been mostly used to discover bands for #HeavySiren. Their Weekly Playlist has not been so great the last months.
 
 To the contrary, YouTube's algorithm has become quite good. It's showing me a lot of bands I've never heard of, and more
 often than not, they're actually good.
 
-Video wise, I've been going back to No Rolls Barred, I've watched them a lot before, but somehow stopped. This is similar
+Video wise, I've been going back to [No Rolls Barred](https://www.youtube.com/@NoRollsBarred), I've watched them a lot before, but somehow stopped. This is similar
 to the *entertainment rotation* in general, but then specific to concepts. I used to watch a lot of TTRPG channels,
 Critical Role, Dimension 20, but I don't have the mental bandwidth right now. So now I'm at least back to board games.
 
-The other concept that I'm on now is improv. Specifically the channel Shoot From The Hip.
+The other concept that I'm on now is improv. Specifically the channel [Shoot From The Hip](https://www.youtube.com/@shootimpro).
 
 In general, I also watch a lot of comedians. My blog post about [using YouTube as my TV](/posts/youtube-is-my-tv) 
 is still pretty accurate, all things considered.
