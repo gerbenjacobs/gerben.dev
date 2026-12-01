@@ -1,5 +1,5 @@
 :root {
-    --pico-font-family: 'Atkinson Hyperlegible', cursive;
+    --pico-font-family: 'Atkinson Hyperlegible', sans-serif;
 }
 
 @media (min-width: 1536px) {
