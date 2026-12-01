@@ -68,6 +68,7 @@ func New(env string, dependencies Dependencies) *Handler {
 		Env: Env, Permalink: "/projects", Title: "My projects", Image: "/kd/photos/PXL_20240924_105523447.jpg",
 		Description: "These are some of the projects, tools and libraries I have worked on.",
 	})))
+	r.Handle("GET /now", http.HandlerFunc(tempRedirect("/posts/now-december-2026")))
 
 	r.Handle("GET /sitemap", http.HandlerFunc(h.sitemap))
 	r.Handle("GET /sitemap.xml", http.HandlerFunc(h.sitemapXML))
@@ -134,6 +135,12 @@ func ratelimiter(next http.Handler) http.Handler {
 func redirect(url string) func(w http.ResponseWriter, r *http.Request) {
 	return func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, url, http.StatusFound)
+	}
+}
+
+func tempRedirect(url string) func(w http.ResponseWriter, r *http.Request) {
+	return func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, url, http.StatusTemporaryRedirect)
 	}
 }
 
