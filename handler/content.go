@@ -73,7 +73,7 @@ func (h *Handler) indexPage(w http.ResponseWriter, r *http.Request) {
 	var songs []song
 	if feed != nil {
 		for _, item := range feed.Items {
-			parsedTime, err := time.Parse(time.RFC1123, item.Published)
+			parsedTime, err := time.Parse(time.RFC3339, item.Published)
 			if err != nil {
 				parsedTime = time.Now()
 			}

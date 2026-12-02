@@ -12,7 +12,7 @@ import (
 )
 
 func GetListeningData(downloadFresh bool) (*gofeed.Feed, error) {
-	feedUrl := "https://lfm.xiffy.nl/theonewithout"
+	feedUrl := "https://listenbrainz.org/syndication-feed/user/gerbenjacobs/listens?minutes=1440"
 	cacheFile := ".cache/listening.xml"
 
 	// check if cache file exists and is not older than 10 minutes
@@ -27,6 +27,7 @@ func GetListeningData(downloadFresh bool) (*gofeed.Feed, error) {
 		if err != nil {
 			return nil, fmt.Errorf("failed to get feed url: %w", err)
 		}
+		defer resp.Body.Close()
 		b, err = io.ReadAll(resp.Body)
 		if err != nil {
 			return nil, fmt.Errorf("failed to read feed: %w", err)

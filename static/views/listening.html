@@ -56,15 +56,12 @@
     <h1><span class="bounce2">🎧</span> Listening</h1>
 
     <p>
-        Scrobbles from my <a href="https://last.fm/user/theonewithout" target="_blank">Last.fm profile</a>,
-        with the help from <a href="https://lfm.xiffy.nl" target="_blank">lfm.xiffy.nl</a>.
+        Scrobbles from my <a href="https://listenbrainz.org/user/gerbenjacobs/" target="_blank">ListenBrainz</a>
     </p>
 </section>
 
 {{ range .Feed.Items }}
 {{ $title := .Title }}
-{{ $lfm := index .Extensions "lfm" }}
-{{ $album := index $lfm "album" }}
 <section>
     <article>
         <div style="float: left; margin-right: 2em;">
@@ -77,14 +74,8 @@
                 {{ .Title }}
             </h2>
             <p>
-                From the album
-                {{ range $album }}
-                <b>{{ .Value }}</b>
-                {{ end }}
-            </p>
-            <p>
                 <small>
-                    <a href="{{ .Link }}" target="_blank">
+<!--                    <a href="{{ .Link }}" target="_blank">-->
                         {{ if .PublishedParsed }}
                         <time datetime="{{ .PublishedParsed.Format " 2006-01-02T15:04:05Z07:00" }}">
                             {{ .PublishedParsed.Format "Jan _2, 15:04 UTC" }}
@@ -92,7 +83,7 @@
                         {{ else }}
                         Listening now <span class="loader">📻</span>
                         {{ end }}
-                    </a>
+<!--                    </a>-->
                 </small>
             </p>
         </div>
