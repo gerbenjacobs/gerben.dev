@@ -1,0 +1,10 @@
+{
+    "type": "note",
+    "markdown": "I've been working with a Bluesky library, and wow. If you think you could just write something, add a hashtag and link, nope.\r\n\r\nYou have to mark everything as facets. Oh a link is not just a facet? Nope, introduce a `WebsiteCard` where you have to fill in the title, description and image. Think you can just hotlink? Nope, you have to send a Blob and literally upload a separate MediaObject before you can post your message.\r\n\r\nTo be fair, maybe the library I used is relatively low-level.. but all of this for 'dEcenTraLizZed' network. 🫣",
+    "publishedAt": "2026-12-07T19:05:08.678736426Z",
+    "slug": "2026/528038c0754d0750003c4f994bcf80c0",
+    "permalink": "/notes/528038c0754d0750003c4f994bcf80c0",
+    "tags": [
+        "bluesky"
+    ]
+}
