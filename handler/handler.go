@@ -97,7 +97,11 @@ func New(env string, dependencies Dependencies) *Handler {
 	r.Handle("GET /replies/{file}", http.HandlerFunc(Kindy))
 	r.Handle("GET /photos/{file}", http.HandlerFunc(Kindy))
 	r.Handle("POST /kindy/update", http.HandlerFunc(KindyUpdate))
-	r.Handle("GET /kd/", http.StripPrefix("/kd/", http.FileServer(http.Dir("content/kindy/data"))))
+	// r.Handle("GET /kd/", http.StripPrefix("/kd/", http.FileServer(http.Dir("content/kindy/data"))))
+	r.HandleFunc("GET /kd/", func(w http.ResponseWriter, r *http.Request) {
+		url := "https://images.gerben.dev/" + strings.TrimPrefix(r.RequestURI, "/kd/")
+		http.Redirect(w, r, url, http.StatusFound)
+	})
 	r.Handle("/kindy", internal.BasicAuth(kindyEditor, h.SecretKey))
 
 	r.Handle("GET /posts/{$}", http.HandlerFunc(h.posts))
