@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/aws/aws-sdk-go-v2/service/s3"
 	local "github.com/gerbenjacobs/gerben.dev"
 	"github.com/gerbenjacobs/gerben.dev/internal"
 	"github.com/mmcdole/gofeed"
@@ -34,6 +35,7 @@ type Handler struct {
 // Dependencies contains all the dependencies your application and its services require
 type Dependencies struct {
 	SecretKey string
+	S3Client  *s3.Client
 }
 
 // New creates a new handler given a set of dependencies

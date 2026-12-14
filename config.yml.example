@@ -10,3 +10,8 @@ db:
   user: root
   password: password
   database: svc
+s3:
+  accountID:
+  accessKey:
+  accessSecret:
+  bucketName:

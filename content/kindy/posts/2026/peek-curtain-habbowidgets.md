@@ -14,7 +14,7 @@ So last year I started to add some clean up tasks, badges, friends, groups that 
 Habbos who haven't had any updates for a year since their last check, were going to be removed as well.
 
 <figure class="center">
-    <img src="/kd/images/blog/2026/habbowidgets-stats.png" alt="The amount of Habbos and unique badges per hotel; 200k-300k for .com, .es and .com.br, while the rest has between 20k and 50k. Badge distribution is more uniform, between 10k and 15k." class="u-photo">
+    <img src="https://images.gerben.dev/images/blog/2026/habbowidgets-stats.png" alt="The amount of Habbos and unique badges per hotel; 200k-300k for .com, .es and .com.br, while the rest has between 20k and 50k. Badge distribution is more uniform, between 10k and 15k." class="u-photo">
     <figcaption>The amount of Habbos and unique badges per hotel.</figcaption>
 </figure>
 

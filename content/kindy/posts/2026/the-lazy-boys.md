@@ -21,4 +21,4 @@ The names are other rock bands from Japan, most of which I haven't heard yet eit
 There were so many twists in this journey that I figured I'd write about it. Oh yeah, he makes the album art himself, so sorry for calling "New Level" weird?
 Anyway, check out some of [their music](https://www.tunecore.co.jp/artists/thelazyboys?lang=en)!
 
-<figure class="center"><img src="/kd/images/blog/2026/thelazyboys.jpg" alt="" class="u-photo"></figure>
+<figure class="center"><img src="https://images.gerben.dev/images/blog/2026/thelazyboys.jpg" alt="" class="u-photo"></figure>

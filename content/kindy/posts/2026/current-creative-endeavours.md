@@ -11,7 +11,7 @@ that will allow players to create their own factories.
 It's been a bit of a bigger update than I anticipated, but in hindsight that's what you get when you introduce a complete new 'system' to a game.
 
 <figure>
-<img src="/kd/images/blog/2026/tge-factory.png" alt="Screenshot of a factory page, showing stats, loading and unloading and current storage" class="u-photo">
+<img src="https://images.gerben.dev/images/blog/2026/tge-factory.png" alt="Screenshot of a factory page, showing stats, loading and unloading and current storage" class="u-photo">
 </figure>
 
 What I like to do is just start a bulletpoint list in Markdown and flesh out my ideas. Eventually there will be more lists, for units, for factories, then
@@ -20,7 +20,7 @@ whenever I run into an issue, another rule gets added to the first list. Eventua
 My next step is often just mocking up the page and seeing what information I need.
 
 <figure>
-<img src="/kd/images/blog/2026/tge-factory-2.png" alt="Screenshot of the same factory page, but not with some visual design changes" class="u-photo">
+<img src="https://images.gerben.dev/images/blog/2026/tge-factory-2.png" alt="Screenshot of the same factory page, but not with some visual design changes" class="u-photo">
 </figure>
 
 I was kinda stuck on this for a while, but with some visual changes to the design, I managed to get some more vigor and hopefully finish it.
@@ -44,7 +44,7 @@ but this was very difficult to find, nor was it uniform if I did. Also consideri
 I settled for using regular images, dragging them through a picture to pixel filter and then using a CSS filter to make them a bit green.
 
 <figure>
-<img src="/kd/images/blog/2026/armygame.png" alt="Screenshot of some cards in 4 columns, showing military units with stats and a green-filter image" class="u-photo">
+<img src="https://images.gerben.dev/images/blog/2026/armygame.png" alt="Screenshot of some cards in 4 columns, showing military units with stats and a green-filter image" class="u-photo">
 </figure>
 
 Things looked pretty interesting and it awoke some more enthusiasm for me. Right now I'm stuck on how the actual execution is going to be

@@ -75,6 +75,17 @@
             </form>
         </details>
 
+        <h2 id="single-image">Single image</h2>
+        <form method="post" action="/kindy" enctype="multipart/form-data">
+            <input type="hidden" name="type" value="image">
+            <label>
+                Photo<br>
+                <img src="" id="image-preview">
+                <input type="file" id="image" name="image" required>
+            </label>
+            <input type="submit" value="Upload" />
+        </form>
+
         <h2 id="notes">Notes</h2>
 
         <form method="post" action="/kindy">
@@ -170,7 +181,8 @@
             </label>
             <label>
                 Publishing date
-                <input id="photo-publishedat" type="datetime-local" name="publishedat" aria-label="Datetime local" step="1">
+                <input id="photo-publishedat" type="datetime-local" name="publishedat" aria-label="Datetime local"
+                    step="1">
                 <small>By default, we'll set the date when you submit the form.</small>
             </label>
             <fieldset class="grid">
@@ -249,7 +261,9 @@
     <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
     <script>
         let photo = document.querySelector('#photo')
+        let image = document.querySelector('#image')
         let preview = document.querySelector('#preview')
+        let imagePreview = document.querySelector('#image-preview')
         let photoPublishedAt = document.querySelector('#photo-publishedat')
 
         photo.addEventListener('change', async e => {
@@ -263,6 +277,11 @@
             photoPublishedAt.value = exif.DateTimeOriginal.toISOString().slice(0, 19)
 
             preview.src = await window.exifr.thumbnailUrl(file)
+        })
+        image.addEventListener('change', async e => {
+            let file = e.target.files[0]
+            let exif = await window.exifr.parse(file)
+            imagePreview.src = await window.exifr.thumbnailUrl(file)
         })
     </script>
 </body>

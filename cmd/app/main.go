@@ -15,7 +15,7 @@ import (
 	"github.com/lmittmann/tint"
 	"go.opentelemetry.io/contrib/bridges/otelslog"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
-	"go.opentelemetry.io/otel/log/global"
+	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -34,9 +34,9 @@ func main() {
 	}
 
 	// set output logging
-	logger := otelslog.NewLogger("server", otelslog.WithLoggerProvider(global.GetLoggerProvider()))
+	logger := otelslog.NewLogger("server", otelslog.WithLoggerProvider(otel.GetLoggerProvider()))
 	if c.Svc.Env == "dev" {
-		logger = slog.New(tint.NewHandler(os.Stdout, &tint.Options{Level: slog.LevelDebug}))
+		logger = slog.New(tint.NewTextHandler(os.Stdout, &tint.Options{Level: slog.LevelDebug}))
 	}
 	slog.SetDefault(logger)
 

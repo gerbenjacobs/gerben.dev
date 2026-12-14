@@ -22,6 +22,12 @@ type Configuration struct {
 		Password string
 		Database string
 	}
+	S3 struct {
+		AccountID    string
+		AccessKey    string
+		AccessSecret string
+		BucketName   string
+	}
 }
 
 func NewConfig() Configuration {

@@ -1,5 +1,5 @@
 <figure class="center">
-    <img src="/kd/photos/2026/screencapture-heavysiren-2026-12-10-23_27_01.png" class="u-photo" alt="Screenshot of HeavySiren, dark purple background, navbar with Articles, Artists, Community, a section with 3 large images for featured news, and then a 2-column setup with news articles on the left and featured artists on the right with a blurb about the site and links to social media accounts.">
+    <img src="https://images.gerben.dev/photos/2026/screencapture-heavysiren-2026-12-10-23_27_01.png" class="u-photo" alt="Screenshot of HeavySiren, dark purple background, navbar with Articles, Artists, Community, a section with 3 large images for featured news, and then a 2-column setup with news articles on the left and featured artists on the right with a blurb about the site and links to social media accounts.">
     <figcaption>Screenshot of HeavySiren.com frontpage</figcaption>
 </figure>
 

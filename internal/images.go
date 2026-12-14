@@ -1,16 +1,21 @@
 package internal
 
 import (
+	"bytes"
+	"context"
 	"fmt"
 	"image"
 	"image/jpeg"
 	"image/png"
+	"io"
 	"mime/multipart"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
 	local "github.com/gerbenjacobs/gerben.dev"
 	"github.com/gerbenjacobs/resize"
 )
@@ -20,6 +25,67 @@ const (
 	MaxThumbWidth  = 300
 	ThumbExtension = "_thumb"
 )
+
+func HandleR2File(client *s3.Client, bucketName string, file multipart.File, header *multipart.FileHeader, prefix string) (string, error) {
+	fileName := fmt.Sprintf("%s/%d/%s", prefix, time.Now().Year(), header.Filename)
+
+	contentType := header.Header.Get("Content-Type")
+	if contentType == "" {
+		contentType = "application/octet-stream"
+	}
+
+	img, fileType, err := image.Decode(file)
+	if err != nil {
+		return "", fmt.Errorf("decode image: %w", err)
+	}
+
+	// Resize image if it's wider than MaxImageWidth.
+	if img.Bounds().Dx() > MaxImageWidth {
+		img = resize.Resize(MaxImageWidth, 0, img, resize.Lanczos3)
+	}
+
+	var buf bytes.Buffer
+	if err := encodeImage(&buf, img, fileType); err != nil {
+		return "", fmt.Errorf("encode image: %w", err)
+	}
+
+	origReader := bytes.NewReader(buf.Bytes())
+	input := &s3.PutObjectInput{
+		Bucket:        aws.String(bucketName),
+		Key:           aws.String(fileName),
+		Body:          origReader,
+		ContentLength: aws.Int64(int64(buf.Len())),
+		ContentType:   aws.String(contentType),
+	}
+
+	// 1. Put original (or resized) image using a seekable reader.
+	_, err = client.PutObject(context.TODO(), input)
+	if err != nil {
+		return "", fmt.Errorf("put object: %w", err)
+	}
+
+	// 2. Create thumbnail from img and upload via a seekable reader.
+	fpThumb := fileWithoutExtension(fileName) + ThumbExtension + filepath.Ext(fileName)
+	var bufThumb bytes.Buffer
+	thumbImg := resize.Resize(MaxThumbWidth, 0, img, resize.Lanczos3)
+	if err := encodeImage(&bufThumb, thumbImg, fileType); err != nil {
+		return "", fmt.Errorf("encode thumbnail: %w", err)
+	}
+
+	thumbInput := &s3.PutObjectInput{
+		Bucket:        aws.String(bucketName),
+		Key:           aws.String(fpThumb),
+		Body:          bytes.NewReader(bufThumb.Bytes()),
+		ContentLength: aws.Int64(int64(bufThumb.Len())),
+		ContentType:   aws.String(contentType),
+	}
+	_, err = client.PutObject(context.TODO(), thumbInput)
+	if err != nil {
+		return "", fmt.Errorf("put thumbnail object: %w", err)
+	}
+
+	return fileName, nil
+}
 
 func HandleUploadedFile(file multipart.File, header *multipart.FileHeader) (*os.File, error) {
 	img, fileType, err := image.Decode(file)
@@ -69,7 +135,7 @@ func createThumbnail(fp string, img image.Image, fileType string) error {
 	return encodeImage(dst, img, fileType)
 }
 
-func encodeImage(file *os.File, img image.Image, fileType string) error {
+func encodeImage(file io.Writer, img image.Image, fileType string) error {
 	switch fileType {
 	case "jpg", "jpeg", "webp":
 		return jpeg.Encode(file, img, &jpeg.Options{Quality: 85})

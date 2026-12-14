@@ -1,11 +1,13 @@
 package handler
 
 import (
+	"context"
 	"crypto/md5"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"html/template"
+	"log"
 	"log/slog"
 	"math"
 	"net/http"
@@ -17,11 +19,41 @@ import (
 	"strings"
 	"time"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/credentials"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
 	kindy "github.com/gerbenjacobs/gerben.dev"
 	"github.com/gerbenjacobs/gerben.dev/internal"
 )
 
 const cookieName = "flash"
+
+var (
+	s3Client     *s3.Client
+	s3BucketName string
+)
+
+func init() {
+	// TODO: this is not ideal, but it's already standalone and I'm not feeling the need to wrap
+	// load configuration
+	c := internal.NewConfig()
+	// Create s3 client for r2
+	cfg, err := config.LoadDefaultConfig(context.Background(),
+		config.WithCredentialsProvider(credentials.NewStaticCredentialsProvider(c.S3.AccessKey, c.S3.AccessSecret, "")),
+		config.WithRegion("auto"), // Required by SDK but not used by R2
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
+		o.BaseEndpoint = aws.String(fmt.Sprintf("https://%s.r2.cloudflarestorage.com", c.S3.AccountID))
+	})
+
+	s3Client = client
+	s3BucketName = c.S3.BucketName
+}
 
 func kindyEditor(w http.ResponseWriter, r *http.Request) {
 	t := template.Must(template.ParseFiles("static/views/kindy/editor.html"))
@@ -101,6 +133,21 @@ func kindyEditor(w http.ResponseWriter, r *http.Request) {
 			}
 			internal.CreateCaches()
 			http.Redirect(w, r, entry.Permalink, http.StatusFound)
+			return
+		}
+
+		if r.PostForm.Get("type") == "image" {
+			// handle image
+			in, header, err := r.FormFile("image")
+			if err != nil {
+				http.SetCookie(w, &http.Cookie{Name: cookieName, Value: err.Error()})
+				http.Redirect(w, r, kindy.KindyEditorPath, http.StatusFound)
+				return
+			}
+			defer in.Close()
+			fileName, err := internal.HandleR2File(s3Client, s3BucketName, in, header, "singles")
+			http.SetCookie(w, &http.Cookie{Name: cookieName, Value: fmt.Sprintf("https://images.gerben.dev/%s [%s]", fileName, err)})
+			http.Redirect(w, r, kindy.KindyEditorPath, http.StatusFound)
 			return
 		}
 
@@ -284,11 +331,6 @@ func postPhotos(req *http.Request) (*kindy.Kindy, error) {
 	}
 	defer in.Close()
 
-	f, err := internal.HandleUploadedFile(in, header)
-	if err != nil {
-		return nil, err
-	}
-
 	publishedAt := time.Now()
 	if data.Get("publishedat") != "" {
 		pa, err := time.Parse("2006-01-02T15:04:05", data.Get("publishedat"))
@@ -299,6 +341,21 @@ func postPhotos(req *http.Request) (*kindy.Kindy, error) {
 			publishedAt = pa
 		}
 	}
+
+	// Store locally
+	// f, err := internal.HandleUploadedFile(in, header)
+	// if err != nil {
+	// 	return nil, err
+	// }
+	// fileName := kindy.KindyDataPath + "photos/" + publishedAt.Format("2006") + "/" + filepath.Base(f.Name())
+
+	// Store in r2
+	fileName, err := internal.HandleR2File(s3Client, s3BucketName, in, header, "photos")
+	if err != nil {
+		return nil, err
+	}
+	fileName = "https://images.gerben.dev/" + fileName
+
 	slug := fmt.Sprintf("%x", md5.Sum([]byte(publishedAt.Format(time.RFC3339))))
 
 	if data.Get("slug") != "" {
@@ -335,7 +392,7 @@ func postPhotos(req *http.Request) (*kindy.Kindy, error) {
 		Type:        kindy.KindyTypePhoto,
 		Title:       data.Get("title"),
 		Summary:     template.HTML(data.Get("summary")),
-		Content:     template.HTML(kindy.KindyDataPath + "photos/" + publishedAt.Format("2006") + "/" + filepath.Base(f.Name())),
+		Content:     template.HTML(fileName),
 		PublishedAt: publishedAt,
 		Slug:        fmt.Sprintf("%d/%s", publishedAt.Year(), slug),
 		Permalink:   kindy.KindyURLPhotos + slug,
