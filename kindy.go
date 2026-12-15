@@ -64,6 +64,7 @@ func init() {
 		goldmark.WithRendererOptions(html.WithUnsafe()),
 		goldmark.WithExtensions(
 			extension.GFM,
+			extension.Footnote,
 			&frontmatter.Extender{},
 			&hashtag.Extender{
 				Resolver: &HashtagResolver{},
