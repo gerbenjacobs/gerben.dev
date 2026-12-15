@@ -99,9 +99,9 @@
     <main class="container">
         {{ template "content" . }}
         {{ if .Metadata.SourceLink }}
-        <p class="center">
-            <a href="{{ .Metadata.SourceLink }}" role="button">View source</a>
-        </p>
+        <small class="center">
+            <a href="{{ .Metadata.SourceLink }}">View source</a>
+        </small>
         {{ end }}
     </main>
     {{ template "aside-hcard" . }}
