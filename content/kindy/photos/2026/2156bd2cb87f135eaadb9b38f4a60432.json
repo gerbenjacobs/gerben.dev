@@ -1,6 +1,6 @@
 {
     "type": "photo",
-    "summary": "🍄 Mushrooms are so magical, this one was catching sunrays..",
+    "summary": "🍄 Mushrooms are so magical, this one was catching sun rays..",
     "content": "https://images.gerben.dev/photos/2026/PXL_20261020_112550970.jpg",
     "publishedAt": "2026-10-20T11:25:50Z",
     "slug": "2026/2156bd2cb87f135eaadb9b38f4a60432",
@@ -11,6 +11,7 @@
     },
     "tags": [
         "Mushroom",
-        "🍄"
+        "🍄",
+        "Featured"
     ]
 }
