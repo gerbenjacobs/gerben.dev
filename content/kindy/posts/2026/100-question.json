@@ -1,0 +1,15 @@
+{
+    "type": "post",
+    "title": "100 Questions for Webmasters",
+    "summary": "Answering questions about being a webmaster, how this site was made from a questionnaire that's probably 20 years old itself.",
+    "content": "/posts/2026/100-question.html",
+    "image": "https://images.gerben.dev/photos/media/posts/202003/90853600_242808163555362_262885650147053019_n_17867244754716922_thumb.jpg",
+    "publishedAt": "2026-12-19T21:10:00.0+01:00",
+    "slug": "2026/100-question",
+    "permalink": "/posts/hundred-questions-for-webmasters",
+    "tags": [
+        "Webdevelopment",
+        "Indieweb",
+        "100Questions"
+    ]
+}
