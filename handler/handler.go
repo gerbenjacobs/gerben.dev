@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"log/slog"
 	"net/http"
+	"regexp"
 	"strings"
 	"time"
 
@@ -119,7 +120,7 @@ func New(env string, dependencies Dependencies) *Handler {
 	r.Handle("GET /api/thumbsup/count", http.HandlerFunc(h.apiThumbsUpCount))
 	r.Handle("GET /api/habbo/{hotel}/{route...}", ratelimiter(http.HandlerFunc(h.apiHabbo)))
 
-	h.mux = internal.LogWriter(r)
+	h.mux = blockOldBrowsers(internal.LogWriter(r))
 	return h
 }
 
@@ -154,6 +155,20 @@ func singlePage(fileName string) func(w http.ResponseWriter, r *http.Request) {
 	return func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, fileName)
 	}
+}
+
+var blockedUARe = regexp.MustCompile(`(?m)(Firefox|Chrome)/((1)([0-4])[0-9]|[0-9][0-9])\.`)
+
+func blockOldBrowsers(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		ua := r.UserAgent()
+		if blockedUARe.MatchString(ua) {
+			w.WriteHeader(http.StatusForbidden)
+			_, _ = w.Write([]byte("AI blocked. If you're not AI, please contact us."))
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 func (h *Handler) singlePageLayout(fileName string, metadata internal.Metadata) func(w http.ResponseWriter, r *http.Request) {
