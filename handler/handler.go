@@ -162,7 +162,7 @@ var blockedUARe = regexp.MustCompile(`(?m)(Firefox|Chrome)/((1)([0-4])[0-9]|[0-9
 func blockOldBrowsers(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ua := r.UserAgent()
-		if blockedUARe.MatchString(ua) {
+		if !strings.Contains(strings.ToLower(ua), "feed") && blockedUARe.MatchString(ua) {
 			w.WriteHeader(http.StatusForbidden)
 			_, _ = w.Write([]byte("AI blocked. If you're not AI, please contact us."))
 			return
