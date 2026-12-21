@@ -43,7 +43,7 @@
         <div hx-trigger="revealed" hx-post="/api/opengraph?url={{ .LikeOf }}{{ .RepostOf }}{{ .ReplyTo }}"></div>
         {{- end }}
         {{ if eq .Type "post" }}
-            <div class="home-photo hide-on-mobile" style="background-image: url(https://images.gerben.dev/photos/2026/PXL_20261020_112550970_thumb.jpg);  width: 300px; margin-right: 2em;"></div>
+            <div class="home-photo hide-on-mobile" style="background-image: url({{.Image}});  width: 300px; margin-right: 2em;"></div>
             <h3>{{ .Title }}</h3>
         {{ end }}
         {{ if .Summary }}
