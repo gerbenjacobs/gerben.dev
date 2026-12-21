@@ -19,7 +19,8 @@ var sitemapPages = []*xmlSitemapItem{
 	{Loc: "https://gerben.dev/listening", ChangeFreq: "daily", Priority: "0.6"},
 	{Loc: "https://gerben.dev/collection", ChangeFreq: "monthly", Priority: "0.4"},
 	{Loc: "https://gerben.dev/poems", ChangeFreq: "yearly", Priority: "0.4"},
-	{Loc: "https://gerben.dev/guestbook", ChangeFreq: "monthly", Priority: "0.5"},
+	{Loc: "https://gerben.dev/guestbook", ChangeFreq: "monthly", Priority: "0.4"},
+	{Loc: "https://gerben.dev/now", ChangeFreq: "monthly", Priority: "0.6"},
 }
 
 type xmlSitemap struct {

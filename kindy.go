@@ -3,10 +3,12 @@ package gerbendev
 import (
 	"bytes"
 	"fmt"
+	"html"
 	"html/template"
 	"log/slog"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 
@@ -16,7 +18,7 @@ import (
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
-	"github.com/yuin/goldmark/renderer/html"
+	htmlRenderer "github.com/yuin/goldmark/renderer/html"
 	"go.abhg.dev/goldmark/frontmatter"
 	"go.abhg.dev/goldmark/hashtag"
 )
@@ -61,7 +63,7 @@ func (r *HashtagResolver) ResolveHashtag(n *hashtag.Node) (destination []byte, e
 
 func init() {
 	gm = goldmark.New(
-		goldmark.WithRendererOptions(html.WithUnsafe()),
+		goldmark.WithRendererOptions(htmlRenderer.WithUnsafe()),
 		goldmark.WithExtensions(
 			extension.GFM,
 			extension.Footnote,
@@ -325,5 +327,30 @@ func MarkdownToHTML(md string) string {
 		slog.Error("failed to convert markdown to html", "error", err)
 	}
 
-	return buf.String()
+	result := ConvertYouTube(buf.String())
+	return result
+}
+
+var (
+	youtubeShortcodeRE = regexp.MustCompile(`(?i)\[\[youtube:(.*?)\]\]`)
+	youtubeIDRE        = regexp.MustCompile(`^[A-Za-z0-9_-]{11}$`)
+)
+
+func ConvertYouTube(text string) string {
+	const youtubeTemplate = `<img src="https://i.ytimg.com/vi/%s/sddefault.jpg" class="u-photo" hidden="hidden" alt="Video thumbnail"><a href="https://www.youtube.com/watch?v=%s">https://www.youtube.com/watch?v=%s</a><lite-youtube videoid="%s" class="m-auto"></lite-youtube>`
+
+	return youtubeShortcodeRE.ReplaceAllStringFunc(text, func(match string) string {
+		submatches := youtubeShortcodeRE.FindStringSubmatch(match)
+		if len(submatches) < 2 {
+			return match
+		}
+
+		videoID := strings.TrimSpace(submatches[1])
+		if !youtubeIDRE.MatchString(videoID) {
+			return match
+		}
+
+		safeVideoID := html.EscapeString(videoID)
+		return fmt.Sprintf(youtubeTemplate, safeVideoID, safeVideoID, safeVideoID, safeVideoID)
+	})
 }

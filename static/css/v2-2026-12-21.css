@@ -4,7 +4,7 @@
 
 @media (min-width: 1536px) {
     .container {
-        max-width: 1200px;
+        max-width: 1000px;
     }
 }
 
@@ -120,13 +120,14 @@ a[href^="https://gerben.dev"]::after {
 dt {
     font-weight: bold;
 }
+
 dd {
     margin-bottom: 1em;
 }
 
 @media (max-width: 768px) {
 
-    /* Put all collected items under eachother */
+    /* Put all collected items under each other */
     .collected * {
         position: relative !important;
         top: inherit !important;
@@ -134,7 +135,7 @@ dd {
         right: inherit !important;
     }
 
-    .mobile .hide-on-mobile {
+    .hide-on-mobile {
         display: none;
     }
 
