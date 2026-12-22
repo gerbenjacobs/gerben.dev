@@ -41,16 +41,18 @@ const (
 	KindyURLReposts = "/reposts/"
 	KindyURLReplies = "/replies/"
 
-	KindySummaryLike   = "Liked"
-	KindySummaryRepost = "Reposted"
+	KindySummaryLike     = "Liked"
+	KindySummaryRepost   = "Reposted"
+	KindySummaryBookmark = "Bookmarked"
 
-	KindyTypeInvalid KindyType = "invalid"
-	KindyTypeNote    KindyType = "note"
-	KindyTypePost    KindyType = "post"
-	KindyTypePhoto   KindyType = "photo"
-	KindyTypeLike    KindyType = "like"
-	KindyTypeRepost  KindyType = "repost"
-	KindyTypeReplies KindyType = "reply"
+	KindyTypeInvalid  KindyType = "invalid"
+	KindyTypeNote     KindyType = "note"
+	KindyTypePost     KindyType = "post"
+	KindyTypePhoto    KindyType = "photo"
+	KindyTypeLike     KindyType = "like"
+	KindyTypeRepost   KindyType = "repost"
+	KindyTypeReplies  KindyType = "reply"
+	KindyTypeBookmark KindyType = "bookmark"
 )
 
 type HashtagResolver struct{}
@@ -254,12 +256,13 @@ func (k Kindy) GetImage() string {
 
 func (kt KindyType) Emoji() string {
 	emojis := map[KindyType]string{
-		KindyTypePost:    "📝",
-		KindyTypeNote:    "📜",
-		KindyTypePhoto:   "📸",
-		KindyTypeRepost:  "🔁",
-		KindyTypeLike:    "⭐",
-		KindyTypeReplies: "💬",
+		KindyTypePost:     "📝",
+		KindyTypeNote:     "📜",
+		KindyTypePhoto:    "📸",
+		KindyTypeRepost:   "🔁",
+		KindyTypeLike:     "⭐",
+		KindyTypeReplies:  "💬",
+		KindyTypeBookmark: "🔖",
 	}
 	if v, ok := emojis[kt]; ok {
 		return v
@@ -282,8 +285,10 @@ func (kt KindyType) URL() string {
 		return KindyURLLikes
 	case KindyTypeReplies:
 		return KindyURLReplies
+	case KindyTypeBookmark:
+		fallthrough
 	default:
-		return ""
+		return KindyURLNotes
 	}
 }
 

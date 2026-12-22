@@ -121,9 +121,9 @@
     {{- end }}
     {{ end }}
     {{ else }}
-    {{ if eq .Type "like" "repost" "reply" -}}
+    {{ if eq .Type "like" "repost" "reply" "bookmark" -}}
     <div class="opengraph" hx-trigger="revealed"
-        hx-post="/api/opengraph?url={{ .LikeOf }}{{ .RepostOf }}{{ .ReplyTo }}"></div>
+        hx-post="/api/opengraph?url={{ .LikeOf }}{{ .RepostOf }}{{ .ReplyTo }}{{ .GetContent }}"></div>
     {{- end }}
     {{ if .Summary -}}
     <p class="p-summary">

@@ -151,6 +151,19 @@ func kindyEditor(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
+		if r.PostForm.Get("type") == "bookmark" {
+			entry, err := postBookmark(r.PostForm)
+			if err != nil {
+				slog.Error("failed to publish bookmark", "error", err)
+				http.SetCookie(w, &http.Cookie{Name: cookieName, Value: err.Error()})
+				http.Redirect(w, r, kindy.KindyEditorPath, http.StatusFound)
+				return
+			}
+			internal.CreateCaches()
+			http.Redirect(w, r, entry.Permalink, http.StatusFound)
+			return
+		}
+
 		http.SetCookie(w, &http.Cookie{Name: cookieName, Value: "Nothing was updated."})
 		http.Redirect(w, r, kindy.KindyEditorPath, http.StatusFound)
 		return
@@ -311,6 +324,32 @@ func postRepost(data url.Values) (*kindy.Kindy, error) {
 		PublishedAt: publishedAt,
 		Slug:        fmt.Sprintf("%d/%s", publishedAt.Year(), slug),
 		Permalink:   kindy.KindyURLReposts + slug,
+	}
+
+	b, err := json.MarshalIndent(entry, "", "    ")
+	if err != nil {
+		return nil, err
+	}
+
+	return &entry, writeFileSafely(&entry, b)
+}
+
+func postBookmark(data url.Values) (*kindy.Kindy, error) {
+	if data.Get("url") == "" {
+		return nil, errors.New("can't publish empty URL")
+	}
+
+	publishedAt := time.Now()
+	slug := fmt.Sprintf("%x", md5.Sum([]byte(publishedAt.Format(time.RFC3339))))
+
+	entry := kindy.Kindy{
+		Type:        kindy.KindyTypeBookmark,
+		Summary:     kindy.KindySummaryBookmark,
+		Markdown:    data.Get("url"),
+		PublishedAt: publishedAt,
+		Slug:        fmt.Sprintf("%d/%s", publishedAt.Year(), slug),
+		Permalink:   kindy.KindyURLNotes + slug,
+		Tags:        []string{"bookmark"},
 	}
 
 	b, err := json.MarshalIndent(entry, "", "    ")

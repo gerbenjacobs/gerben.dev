@@ -136,6 +136,17 @@
             <input type="submit" value="Publish" />
         </form>
 
+        <h2 id="bookmarks">Bookmarks</h2>
+
+        <form method="post" action="/kindy">
+            <input type="hidden" name="type" value="bookmark">
+            <label>
+                URL
+                <input type="url" name="url" required>
+            </label>
+            <input type="submit" value="Publish">
+        </form>
+
         <h2 id="likes">Likes</h2>
 
         <form method="post" action="/kindy">
