@@ -2,9 +2,11 @@ package gerbendev
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"html"
 	"html/template"
+	"io"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -328,6 +330,7 @@ func MarkdownToHTML(md string) string {
 	}
 
 	result := ConvertYouTube(buf.String())
+	result = ConvertPhotos(result)
 	return result
 }
 
@@ -353,4 +356,116 @@ func ConvertYouTube(text string) string {
 		safeVideoID := html.EscapeString(videoID)
 		return fmt.Sprintf(youtubeTemplate, safeVideoID, safeVideoID, safeVideoID, safeVideoID)
 	})
+}
+
+var photoTagRegex = regexp.MustCompile(`\[\[photo:([^\[\]\s]+)\]\]`)
+
+// ConvertPhotos looks for [[photo:uuid]] and converts it to HTML.
+func ConvertPhotos(text string) string {
+	const photoTemplate = `<a href="%s"><figure><img src="%s" alt="%s" class="u-photo"><figcaption>%s</figcaption></figure></a>`
+
+	// 1. Find all [[photo:uuid]] and collect unique UUIDs (preserving order).
+	matches := photoTagRegex.FindAllStringSubmatch(text, -1)
+	if len(matches) == 0 {
+		return text
+	}
+
+	seen := make(map[string]struct{}, len(matches))
+	uuids := make([]string, 0, len(matches))
+	for _, m := range matches {
+		uuid := m[1]
+		if _, exists := seen["/photos/"+uuid]; !exists {
+			seen["/photos/"+uuid] = struct{}{}
+			uuids = append(uuids, uuid)
+		}
+	}
+
+	// 2. Fetch photos from cache.
+	photosUnsearched, err := getKindyCacheForPhotos()
+	if err != nil {
+		return text
+	}
+
+	// Index cached photos by ID/UUID for O(1) lookups.
+	// Adjust the field/type assertion to match whatever internal.GetKindyCacheByType returns.
+	photoByID := make(map[string]Kindy, len(photosUnsearched))
+	for _, p := range photosUnsearched {
+		if _, needed := seen[p.Permalink]; needed {
+			photoByID[p.Permalink] = p
+		}
+	}
+
+	// 3. Replace [[photo:uuid]] with rendered HTML.
+	result := photoTagRegex.ReplaceAllStringFunc(text, func(match string) string {
+		sub := photoTagRegex.FindStringSubmatch(match)
+		if len(sub) < 2 {
+			return match
+		}
+		uuid := sub[1]
+
+		photo, ok := photoByID["/photos/"+uuid]
+		if !ok {
+			// Leave unresolved tags intact (or return "" to strip them).
+			return match
+		}
+
+		permalink := html.EscapeString(string(photo.Permalink))
+		src := html.EscapeString(string(photo.Content))
+		alt := html.EscapeString(string(photo.Summary))
+		caption := html.EscapeString(string(photo.Summary))
+
+		return fmt.Sprintf(photoTemplate, permalink, src, alt, caption)
+	})
+
+	// Optional: if you only want to strip unused uuids slice warnings, `uuids` is ready
+	// if GetKindyCacheByType/a helper needs it.
+	_ = uuids
+
+	return strings.TrimSpace(result)
+}
+
+// TODO: this is just here because of cyclic import
+func getKindyCacheForPhotos() ([]Kindy, error) {
+	cacheFile := ".cache/kindy_photos.json"
+	b, err := getCachePhotos(cacheFile, 0)
+	if err != nil {
+		slog.Warn("failed to load cache", "error", err)
+		return nil, err
+	}
+
+	if len(b) <= 2 {
+		return nil, nil
+	}
+
+	var entries []Kindy
+	if err := json.Unmarshal(b, &entries); err != nil {
+		slog.Error("failed to unmarshal cache", "error", err)
+		return nil, err
+	}
+
+	return entries, nil
+}
+func getCachePhotos(filePath string, expiry time.Duration) ([]byte, error) {
+	info, err := os.Stat(filePath)
+	switch {
+	case os.IsNotExist(err):
+		_, err := os.Create(filePath)
+		if err != nil {
+			return nil, err
+		}
+		return nil, err
+	// if no expiry, skip switch, always fetch from cache
+	case expiry == 0:
+	case err != nil:
+		return nil, err
+	case info.ModTime().Before(time.Now().Add(-expiry)):
+		return nil, err
+	}
+
+	file, err := os.Open(filePath)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	return io.ReadAll(file)
 }
