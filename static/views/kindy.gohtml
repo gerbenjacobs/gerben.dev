@@ -61,9 +61,9 @@
             </span>
             {{- end }}
             <span title="{{ .Type }}">{{ .Type.Emoji }}</span>
-            <time class="dt-published" datetime="{{ .PublishedAt.Format "2006-01-02T15:04:05Z07:00" }}">
+            <time class="dt-published" datetime="{{ .PublishedAt.Format " 2006-01-02T15:04:05Z07:00" }}">
                 {{ if .Permalink -}}
-                <a href="{{ .Permalink }}" class="u-url" title="{{ .PublishedAt.Format "2006-01-02T15:04:05Z07:00" }}">
+                <a href="{{ .Permalink }}" class="u-url" title="{{ .PublishedAt.Format " 2006-01-02T15:04:05Z07:00" }}">
                     {{ .PublishedAt.Format "Jan 02, 2006" }}
                 </a>
                 {{- else -}}
@@ -138,11 +138,6 @@
             <a class="u-repost-of" href="{{ .RepostOf }}">{{ .RepostOf }}</a>
         </span>
         {{ end }}
-        {{ if .BookmarkOf }}
-        <span class="kindy-bookmark">
-            <a class="u-bookmark-of" href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a>
-        </span>
-        {{ end }}
     </p>
     {{- end }}
     {{- if .ReplyTo }}
@@ -150,6 +145,13 @@
             In reply to: <a class="u-in-reply-to" href="{{ .ReplyTo }}">{{ .ReplyTo }}</a>
         </small></p>
     {{- end }}
+    {{ if .BookmarkOf }}
+    <div class="e-content">
+        <span class="kindy-bookmark">
+            Bookmarked: <a href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a>
+        </span>
+    </div>
+    {{ end }}
     {{ if .HasContent -}}
     <div class="e-content">
         {{ .GetContent }}

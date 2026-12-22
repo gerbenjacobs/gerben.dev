@@ -51,7 +51,6 @@
             {{ .Summary }}
             {{ if .LikeOf }}<a target="_blank" href="{{ .LikeOf }}">{{ .LikeOf }}</a>{{ end }}
             {{ if .RepostOf }}<a target="_blank" href="{{ .RepostOf }}">{{ .RepostOf }}</a>{{ end }}
-            {{ if .BookmarkOf }}<a target="_blank" href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a>{{ end }}
             {{ .GetContent }}
         </p>
         {{else}}
@@ -60,7 +59,10 @@
             <small>In reply to: <a target="_blank" href="{{ .ReplyTo }}">{{ .ReplyTo }}</a></small>
         </p>
         {{- end }}
-        <div>{{ .GetContent }}</div>
+        <div>            
+            {{ if .BookmarkOf }}<a target="_blank" href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a>{{ end }}
+            {{ .GetContent }}
+        </div>
         {{ end }}
         {{ end }}
     </div>

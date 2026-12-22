@@ -41,9 +41,8 @@ const (
 	KindyURLReposts = "/reposts/"
 	KindyURLReplies = "/replies/"
 
-	KindySummaryLike     = "Liked"
-	KindySummaryRepost   = "Reposted"
-	KindySummaryBookmark = "Bookmarked"
+	KindySummaryLike   = "Liked"
+	KindySummaryRepost = "Reposted"
 
 	KindyTypeInvalid  KindyType = "invalid"
 	KindyTypeNote     KindyType = "note"
