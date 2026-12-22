@@ -169,12 +169,7 @@ func (h *Handler) apiThumbsUp(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// get real IP from CF-Connecting-IP
-	ip := r.Header.Get("CF-Connecting-IP")
-	if ip == "" {
-		// fallback to remote address
-		ip = r.RemoteAddr
-	}
+	ip := internal.GetIP(r)
 	count, err := internal.ToggleThumbsUp(req.Permalink, ip)
 	if err != nil {
 		slog.Error("failed to increment thumbs up", "err", err)
