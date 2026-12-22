@@ -123,7 +123,7 @@
     {{ else }}
     {{ if eq .Type "like" "repost" "reply" "bookmark" -}}
     <div class="opengraph" hx-trigger="revealed"
-        hx-post="/api/opengraph?url={{ .LikeOf }}{{ .RepostOf }}{{ .ReplyTo }}{{ .GetContent }}"></div>
+        hx-post="/api/opengraph?url={{ .LikeOf }}{{ .RepostOf }}{{ .ReplyTo }}{{ .BookmarkOf }}"></div>
     {{- end }}
     {{ if .Summary -}}
     <p class="p-summary">
@@ -136,6 +136,11 @@
         {{ if .RepostOf }}
         <span class="kindy-repost">
             <a class="u-repost-of" href="{{ .RepostOf }}">{{ .RepostOf }}</a>
+        </span>
+        {{ end }}
+        {{ if .BookmarkOf }}
+        <span class="kindy-bookmark">
+            <a class="u-bookmark-of" href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a>
         </span>
         {{ end }}
     </p>

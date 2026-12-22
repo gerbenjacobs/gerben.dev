@@ -108,6 +108,7 @@ type Kindy struct {
 	Syndication []KindySyndication `json:"syndication,omitempty"`
 	LikeOf      string             `json:"likeOf,omitempty"`
 	RepostOf    string             `json:"repostOf,omitempty"`
+	BookmarkOf  string             `json:"bookmarkOf,omitempty"`
 	ReplyTo     string             `json:"replyTo,omitempty"`
 	Geo         *KindyGeo          `json:"geo,omitempty"`
 	Tags        []string           `json:"tags,omitempty"`

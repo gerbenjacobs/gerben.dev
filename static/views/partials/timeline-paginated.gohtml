@@ -40,7 +40,7 @@
         </figure>
         {{ else}}
         {{ if eq .Type "like" "repost" "reply" "bookmark" -}}
-        <div hx-trigger="revealed" hx-post="/api/opengraph?url={{ .LikeOf }}{{ .RepostOf }}{{ .ReplyTo }}{{ .GetContent }}"></div>
+        <div hx-trigger="revealed" hx-post="/api/opengraph?url={{ .LikeOf }}{{ .RepostOf }}{{ .ReplyTo }}{{ .BookmarkOf }}"></div>
         {{- end }}
         {{ if eq .Type "post" }}
             <div class="home-photo hide-on-mobile" style="background-image: url({{.Image}});  width: 300px; margin-right: 2em;"></div>
@@ -51,6 +51,7 @@
             {{ .Summary }}
             {{ if .LikeOf }}<a target="_blank" href="{{ .LikeOf }}">{{ .LikeOf }}</a>{{ end }}
             {{ if .RepostOf }}<a target="_blank" href="{{ .RepostOf }}">{{ .RepostOf }}</a>{{ end }}
+            {{ if .BookmarkOf }}<a target="_blank" href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a>{{ end }}
             {{ .GetContent }}
         </p>
         {{else}}

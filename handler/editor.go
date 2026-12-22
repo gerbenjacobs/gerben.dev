@@ -345,7 +345,7 @@ func postBookmark(data url.Values) (*kindy.Kindy, error) {
 	entry := kindy.Kindy{
 		Type:        kindy.KindyTypeBookmark,
 		Summary:     kindy.KindySummaryBookmark,
-		Markdown:    data.Get("url"),
+		BookmarkOf:  data.Get("url"),
 		PublishedAt: publishedAt,
 		Slug:        fmt.Sprintf("%d/%s", publishedAt.Year(), slug),
 		Permalink:   kindy.KindyURLNotes + slug,
