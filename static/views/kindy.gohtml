@@ -145,13 +145,13 @@
             In reply to: <a class="u-in-reply-to" href="{{ .ReplyTo }}">{{ .ReplyTo }}</a>
         </small></p>
     {{- end }}
-    {{ if .BookmarkOf }}
+    {{ if .BookmarkOf -}}
     <div class="e-content">
         <span class="kindy-bookmark">
             Bookmarked: <a href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a>
         </span>
     </div>
-    {{ end }}
+    {{- end }}
     {{ if .HasContent -}}
     <div class="e-content">
         {{ .GetContent }}
