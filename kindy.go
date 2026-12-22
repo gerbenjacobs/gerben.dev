@@ -183,6 +183,9 @@ func (k Kindy) ContentStripped(args ...int) template.HTML {
 }
 
 func (k Kindy) MustTitle() string {
+	if k.Type == KindyTypeBookmark {
+		return "Bookmarked: " + k.BookmarkOf
+	}
 	if k.Type == KindyTypeLike || k.Type == KindyTypeRepost {
 		url := k.LikeOf
 		if k.Type == KindyTypeRepost {
