@@ -146,11 +146,7 @@
         </small></p>
     {{- end }}
     {{ if .BookmarkOf -}}
-    <div class="e-content">
-        <span class="kindy-bookmark">
-            Bookmarked: <a href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a>
-        </span>
-    </div>
+    <div class="e-content"><span class="kindy-bookmark">Bookmarked: <a href="{{ .BookmarkOf }}">{{ .BookmarkOf }}</a></span></div>
     {{- end }}
     {{ if .HasContent -}}
     <div class="e-content">
