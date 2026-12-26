@@ -56,7 +56,7 @@ func New(env string, dependencies Dependencies) *Handler {
 	r.Handle("GET /humans.txt", http.HandlerFunc(singlePage("static/humans.txt", "", "")))
 	// r.HandleFunc("GET /.well-known/atproto-did", singlePage("static/did")) // disabled for now
 	r.HandleFunc("GET /.well-known/about.md", singlePage("static/socialspec/about.md", "text/markdown", "*"))
-	r.HandleFunc("GET /.well-known/contact.cvf", singlePage("static/socialspec/contact.cvf", "text/directory", "*"))
+	r.HandleFunc("GET /.well-known/contact.vcf", singlePage("static/socialspec/contact.vcf", "text/directory", "*"))
 
 	// Pages
 	r.Handle("GET /{$}", http.HandlerFunc(h.indexPage))
