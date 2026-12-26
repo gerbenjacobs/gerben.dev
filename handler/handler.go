@@ -52,9 +52,11 @@ func New(env string, dependencies Dependencies) *Handler {
 	r.Handle("GET /images/", http.StripPrefix("/images/", http.FileServer(http.Dir("static/images"))))
 	r.Handle("GET /css/", http.StripPrefix("/css/", http.FileServer(http.Dir("static/css"))))
 	r.Handle("GET /js/", http.StripPrefix("/js/", http.FileServer(http.Dir("static/js"))))
-	r.Handle("GET /robots.txt", http.HandlerFunc(singlePage("static/robots.txt")))
-	r.Handle("GET /humans.txt", http.HandlerFunc(singlePage("static/humans.txt")))
+	r.Handle("GET /robots.txt", http.HandlerFunc(singlePage("static/robots.txt", "", "")))
+	r.Handle("GET /humans.txt", http.HandlerFunc(singlePage("static/humans.txt", "", "")))
 	// r.HandleFunc("GET /.well-known/atproto-did", singlePage("static/did")) // disabled for now
+	r.HandleFunc("GET /.well-known/about.md", singlePage("static/socialspec/about.md", "text/markdown", "*"))
+	r.HandleFunc("GET /.well-known/contact.cvf", singlePage("static/socialspec/contact.cvf", "text/directory", "*"))
 
 	// Pages
 	r.Handle("GET /{$}", http.HandlerFunc(h.indexPage))
@@ -151,8 +153,16 @@ func tempRedirect(url string) func(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func singlePage(fileName string) func(w http.ResponseWriter, r *http.Request) {
+func singlePage(fileName string, contentType string, cors string) func(w http.ResponseWriter, r *http.Request) {
 	return func(w http.ResponseWriter, r *http.Request) {
+		if contentType != "" {
+			w.Header().Set("Content-Type", contentType)
+		}
+
+		if cors != "" {
+			w.Header().Set("Access-Control-Allow-Origin", cors)
+		}
+
 		http.ServeFile(w, r, fileName)
 	}
 }

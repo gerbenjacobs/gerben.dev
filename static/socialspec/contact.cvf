@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+FN;CHARSET=UTF-8:Gerben Jacobs
+N;CHARSET=UTF-8:Jacobs;Gerben;;;
+NICKNAME;CHARSET=UTF-8:@gerben.dev
+GENDER:M
+ADR;CHARSET=UTF-8;TYPE=HOME:;;;Ede;;;Netherlands
+URL;CHARSET=UTF-8:https://gerben.dev
+X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/gerbenjacobs
+X-SOCIALPROFILE;TYPE=github:https://github.com/gerbenjacobs
+X-SOCIALPROFILE;TYPE=patreon:https://patreon.com/gerbendev
+X-SOCIALPROFILE;TYPE=fediverse:https://todon.nl/@gerben
+X-SOCIALPROFILE;TYPE=bluesky:https://bsky.app/profile/gerben.dev
+REV:2026-12-26T21:32:18.561Z
+END:VCARD
