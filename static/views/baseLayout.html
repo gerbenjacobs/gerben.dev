@@ -20,13 +20,7 @@
     <link rel="apple-touch-icon" sizes="160x160" href="/images/favicon.png">
 
 
-    <link rel="stylesheet" href="/css/pico/indigo.css">
-    <link rel="stylesheet" href="/css/v2-2026-12-21.css">
-    <link rel="preload" href="/css/ytlite.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="/css/ytlite.css">
-    </noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.colors.min.css">
+    <link rel="stylesheet" href="/dist/css/styles-2026-12-27.min.css">
 
     <link rel="authorization_endpoint" href="https://indieauth.com/auth">
     <link rel="token_endpoint" href="https://tokens.indieauth.com/token">
@@ -78,7 +72,7 @@
         gtag('config', 'UA-2961761-29');
     </script>
     {{ end }}
-    <script defer src="/js/ytlite.js"></script>
+    <script defer src="/dist/js/scripts-2026-12-27.min.js"></script>
 
     <link href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700"
         rel="stylesheet">
@@ -118,30 +112,6 @@
 
         <button id="btn-back-to-top">☝️</button>
     </section>
-    <script>
-        let upButton = document.getElementById("btn-back-to-top");
-        document.addEventListener("DOMContentLoaded", function () {
-            upButton.addEventListener("click", backToTop);
-        });
-        window.onscroll = function () {
-            scrollFunction();
-        };
-
-        function scrollFunction() {
-            if (
-                document.body.scrollTop > 400 ||
-                document.documentElement.scrollTop > 400
-            ) {
-                upButton.style.display = "block";
-            } else {
-                upButton.style.display = "none";
-            }
-        }
-
-        function backToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
 </body>
 
 </html>

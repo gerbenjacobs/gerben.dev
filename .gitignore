@@ -12,3 +12,4 @@ config.yml
 app
 app.exe
 /tmp
+node_modules

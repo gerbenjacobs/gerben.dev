@@ -49,6 +49,7 @@ func New(env string, dependencies Dependencies) *Handler {
 	r := http.NewServeMux()
 
 	// static
+	r.Handle("GET /dist/", http.StripPrefix("/dist/", http.FileServer(http.Dir("static/dist"))))
 	r.Handle("GET /images/", http.StripPrefix("/images/", http.FileServer(http.Dir("static/images"))))
 	r.Handle("GET /css/", http.StripPrefix("/css/", http.FileServer(http.Dir("static/css"))))
 	r.Handle("GET /js/", http.StripPrefix("/js/", http.FileServer(http.Dir("static/js"))))

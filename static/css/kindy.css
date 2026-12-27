@@ -1,0 +1,39 @@
+   .kindy .dt-published::before {
+       content: "🕰️";
+   }
+
+   .kindy-syndication::before {
+       content: "📢";
+   }
+
+   .kindy-syndication.fediverse::before {
+       content: "🕸️";
+   }
+
+   .kindy-syndication.flickr::before {
+       content: "🖼️";
+   }
+
+   .kindy-syndication.pixelfed::before {
+       content: "🌄";
+   }
+
+   .kindy-syndication.bsky::before {
+       content: "🦋";
+   }
+
+   .kindy-syndication.IndieNews::before {
+       content: "📰";
+   }
+
+   .kindy-like::before {
+       content: "⭐";
+   }
+
+   .kindy-repost::before {
+       content: "🔁";
+   }
+
+   .h-geo::before {
+       content: "🗺️";
+   }

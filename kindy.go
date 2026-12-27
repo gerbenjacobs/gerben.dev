@@ -370,7 +370,7 @@ var photoTagRegex = regexp.MustCompile(`\[\[photo:([^\[\]\s]+)\]\]`)
 
 // ConvertPhotos looks for [[photo:uuid]] and converts it to HTML.
 func ConvertPhotos(text string) string {
-	const photoTemplate = `<a href="%s"><figure><img src="%s" alt="%s" class="u-photo"><figcaption>%s</figcaption></figure></a>`
+	const photoTemplate = `<a href="%s"><figure><img src="%s" alt="%s" class="u-photo" loading="lazy"><figcaption>%s</figcaption></figure></a>`
 
 	// 1. Find all [[photo:uuid]] and collect unique UUIDs (preserving order).
 	matches := photoTagRegex.FindAllStringSubmatch(text, -1)
