@@ -177,6 +177,7 @@ func blockOldBrowsers(next http.Handler) http.Handler {
 		if internal.GetIP(r) != "173.230.155.197" &&
 			!strings.Contains(strings.ToLower(ua), "feed") &&
 			!strings.Contains(strings.ToLower(ua), "webmention.io") &&
+			!strings.Contains(strings.ToLower(ua), "lighthouse") &&
 			blockedUARe.MatchString(ua) {
 			w.WriteHeader(http.StatusForbidden)
 			_, _ = w.Write([]byte("AI blocked. If you're not AI, please contact us."))
