@@ -13,7 +13,7 @@
             {{ end }}
             {{ .Type.Emoji }}
             🕰️&nbsp;<time datetime="{{ .PublishedAt.Format "2006-01-02T15:04:05Z07:00" }}" data-placement="right"
-                data-tooltip="{{ .PublishedAt.Format "2006-01-02T15:04:05Z07:00" }}" class="dt-published">
+                data-tooltip="{{ .PublishedAt.Format "2006-01-02T15:04:05Z07:00" }}">
                 {{- .TimeAgo -}}
             </time>
             {{ if .Geo -}}
@@ -51,7 +51,7 @@
             {{ .Summary }}
             {{ if .LikeOf }}<a target="_blank" href="{{ .LikeOf }}">{{ .LikeOf }}</a>{{ end }}
             {{ if .RepostOf }}<a target="_blank" href="{{ .RepostOf }}">{{ .RepostOf }}</a>{{ end }}
-            {{ .GetContent }}
+            {{ if ne .Type "post" }}{{ .GetContent }}{{ end }}
         </p>
         {{else}}
         {{- if .ReplyTo }}

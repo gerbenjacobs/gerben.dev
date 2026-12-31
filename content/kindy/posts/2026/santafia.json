@@ -11,5 +11,11 @@
         "Santafia",
         "Christmas"
     ],
-    "emoji": "🦌🛷"
+    "emoji": "🦌🛷",
+    "syndication": [
+        {
+            "type": "bsky",
+            "url": "https://bsky.app/profile/gerben.dev/post/3n5bs4qcntnf2"
+        }
+    ]
 }

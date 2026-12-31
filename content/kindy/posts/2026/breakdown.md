@@ -13,7 +13,7 @@ and acceptance.
 
 I don't want to call it a rabbit hole, that has too many negative connotations.
 But.. I started by watching [Paranormal
-YouTubers](posts/youtube-is-my-tv#paranormal) for the fun factor, eventually
+YouTubers](/posts/youtube-is-my-tv#paranormal) for the fun factor, eventually
 found channels with more things like mediumship and clairvoyance. Shoutout to Em
 from Those Meddling Mediums to bring in quantum philosophy. Then found Miyam and
 initially I watched the ones regarding the UAP sightings, which had interviews
