@@ -166,6 +166,9 @@ func (k Kindy) GetContent() template.HTML {
 	if k.Markdown != "" {
 		return template.HTML(MarkdownToHTML(k.Markdown))
 	}
+	if k.Type == KindyTypeBookmark {
+		return template.HTML(k.BookmarkOf)
+	}
 	return k.Content
 }
 

@@ -98,8 +98,8 @@
             {{ if .Notes -}}
             <ul>
                 {{- range .Notes }}
-                <li><a href="{{ .Permalink }}">{{ .PublishedAt.Format "Jan 02, 2006" }}</a> {{ .Type.Emoji }} {{
-                    .ContentStripped 130 }}
+                <li><a href="{{ .Permalink }}">{{ .PublishedAt.Format "Jan 02, 2006" }}</a> 
+                    {{ .Type.Emoji }} {{ .ContentStripped 130 }}
                 </li>
                 {{- end }}
             </ul>
